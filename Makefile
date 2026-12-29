@@ -29,11 +29,9 @@ pot:
 	rm dotnew.desktop.in.h dotnew-kde.desktop.in.h
 
 po:
-	cd po
-	for i in `ls *.po`; do \
-		msgmerge -U $$i dotnew.pot; \
+	for i in `ls po/*.po`; do \
+		msgmerge -U $$i po/dotnew.pot; \
 	done
-	cd ..
 
 clean:
 	rm -f dotnew.desktop
