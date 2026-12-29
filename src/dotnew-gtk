@@ -7,6 +7,7 @@ from gi.repository import Gtk
 import os
 import subprocess
 import re
+import shlex
 import shutil
 
 
@@ -30,9 +31,11 @@ def configfiles():
 
 
 def getdiff(conffile):
-    res = subprocess.getoutput(
-        'diff -Naur {0} {0}.new'.format(conffile))
-    return res
+    res = subprocess.run(
+        ['diff', '-Naur', conffile, conffile + '.new'],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        universal_newlines=True, errors='replace')
+    return res.stdout
 
 def exec_exists(path):
     return os.access(path, os.X_OK)
@@ -189,18 +192,21 @@ class DotnewGTK:
             selectedfile = self.treeview_files.get_selection()
             self.liststore_files, iter = selectedfile.get_selected()
             selectedfilename = self.liststore_files.get_value(iter, 2)
+            command = merge_tool.split() + [
+                selectedfilename, selectedfilename + '.new']
             if use_terminal:
-                if self.terminal:
-                    # careful with the spaces here
-                    os.system(self.terminal + ' "' + merge_tool + ' {0} {0}.new"'.format(selectedfilename))
-                else:
+                if not self.terminal:
                     print('No terminal emulator found.')
+                    return
+                terminal = self.terminal.split()
+                if os.path.basename(terminal[0]) not in (
+                        'konsole', 'xterm', 'urxvt'):
+                    # the rest expect the whole command as a single argument
+                    command = [' '.join(shlex.quote(i) for i in command)]
+                command = terminal + command
             elif self.has_dbus:
-                # careful with the spaces here
-                os.system('/usr/bin/dbus-launch ' + merge_tool + ' {0} {0}.new'.format(selectedfilename))
-            else:
-                # careful with the spaces here
-                os.system(merge_tool + ' {0} {0}.new'.format(selectedfilename))
+                command = ['/usr/bin/dbus-launch'] + command
+            subprocess.call(command)
         except TypeError:
             pass
 
