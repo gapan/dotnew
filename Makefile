@@ -3,7 +3,7 @@ DESTDIR ?= /
 mo:
 	for i in `ls po/*.po`; do \
 		echo "Compiling $$i..."; \
-		msgfmt $$i -o `echo $$i | sed "s/\.po//"`.mo; \
+		msgfmt $$i -o `echo $$i | sed "s/\.po//"`.mo || exit 1; \
 	done
 	intltool-merge po/ -d -u dotnew.desktop.in dotnew.desktop
 	intltool-merge po/ -d -u dotnew-kde.desktop.in dotnew-kde.desktop
