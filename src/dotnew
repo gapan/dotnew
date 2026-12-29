@@ -9,7 +9,7 @@
 
 # Translations only work with utf8 locales
 if ! locale -k charmap|grep -q UTF-8 ; then
-    LANG=C
+    export LC_ALL=C
 fi
 
 # For gettext internationalization
