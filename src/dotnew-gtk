@@ -96,25 +96,34 @@ class DotnewGTK:
         return True
 
     def on_button_ok_clicked(self, widget, data=None):
+        errors = []
         for i in self.liststore_files:
-            if i[0] == 1:
-                if os.path.exists(i[2]):
-                    try:
+            try:
+                if i[0]:
+                    # if the backup fails, the old file must not be replaced
+                    if os.path.exists(i[2]):
                         shutil.copy2(i[2], i[2] + '.orig')
-                    except IOError:
-                        pass
-                try:
                     shutil.move(i[2] + '.new', i[2])
-                except IOError:
-                    pass
-            else:
-                if i[1] == 1:
-                    if os.path.exists(i[2] + '.new'):
-                        try:
-                            os.remove(i[2] + '.new')
-                        except OSError:
-                            pass
-        Gtk.main_quit()
+                elif i[1] and os.path.exists(i[2] + '.new'):
+                    os.remove(i[2] + '.new')
+            except OSError as e:
+                errors.append('{0}: {1}'.format(i[2], e.strerror or e))
+        if errors:
+            self.show_errors(errors)
+            self.create_file_list()
+        else:
+            Gtk.main_quit()
+
+    def show_errors(self, errors):
+        dialog = Gtk.MessageDialog(
+            transient_for=self.window,
+            modal=True,
+            message_type=Gtk.MessageType.ERROR,
+            buttons=Gtk.ButtonsType.OK,
+            text=_('Some files could not be processed'))
+        dialog.format_secondary_text('\n'.join(errors))
+        dialog.run()
+        dialog.destroy()
 
     def on_button_cancel_clicked(self, widget, data=None):
         Gtk.main_quit()
