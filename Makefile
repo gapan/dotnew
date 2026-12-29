@@ -94,4 +94,4 @@ stat:
 	@rm -f messages.mo
 
 
-.PHONY: all man mo po updatepo pot clean install tx-pull tx-pull-f stat
+.PHONY: mo po pot clean install tx-pull tx-pull-f stat
