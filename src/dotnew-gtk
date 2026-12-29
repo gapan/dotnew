@@ -120,19 +120,21 @@ class DotnewGTK:
             except OSError as e:
                 errors.append('{0}: {1}'.format(i[2], e.strerror or e))
         if errors:
-            self.show_errors(errors)
+            self.show_error(
+                _('Some files could not be processed'), '\n'.join(errors))
             self.create_file_list()
         else:
             Gtk.main_quit()
 
-    def show_errors(self, errors):
+    def show_error(self, text, details=None):
         dialog = Gtk.MessageDialog(
             transient_for=self.window,
             modal=True,
             message_type=Gtk.MessageType.ERROR,
             buttons=Gtk.ButtonsType.OK,
-            text=_('Some files could not be processed'))
-        dialog.format_secondary_text('\n'.join(errors))
+            text=text)
+        if details:
+            dialog.format_secondary_text(details)
         dialog.run()
         dialog.destroy()
 
@@ -204,7 +206,7 @@ class DotnewGTK:
                 selectedfilename, selectedfilename + '.new']
             if use_terminal:
                 if not self.terminal:
-                    print('No terminal emulator found.')
+                    self.show_error(_('No terminal emulator found'))
                     return
                 terminal = self.terminal.split()
                 if os.path.basename(terminal[0]) not in (
