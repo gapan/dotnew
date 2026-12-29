@@ -1325,9 +1325,9 @@ Public License instead of this License.  But first, please read
             <child>
               <object class="GtkTextView" id="textview_diff">
                 <property name="visible">True</property>
-                <property name="sensitive">False</property>
                 <property name="can-focus">True</property>
                 <property name="editable">False</property>
+                <property name="cursor-visible">False</property>
                 <property name="buffer">textbuffer_diff</property>
                 <property name="accepts-tab">False</property>
               </object>
