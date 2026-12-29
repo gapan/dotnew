@@ -258,8 +258,11 @@ class DotnewGTK:
     def __init__(self):
         builder = Gtk.Builder()
         builder.set_translation_domain("dotnew")
-        if os.path.exists('dotnew-gtk.ui'):
-            builder.add_from_file('dotnew-gtk.ui')
+        # when running from the source tree, the ui file is next to the script
+        local_ui = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)), 'dotnew-gtk.ui')
+        if os.path.exists(local_ui):
+            builder.add_from_file(local_ui)
         elif os.path.exists('/usr/share/dotnew/dotnew-gtk.ui'):
             builder.add_from_file('/usr/share/dotnew/dotnew-gtk.ui')
         self.window = builder.get_object('dotnew')
