@@ -14,7 +14,11 @@ import shutil
 # Internationalization
 import locale
 import gettext
-locale.setlocale(locale.LC_ALL, '')
+try:
+    locale.setlocale(locale.LC_ALL, '')
+except locale.Error:
+    # the locale is not available, continue without translations
+    pass
 locale.bindtextdomain("dotnew", "/usr/share/locale")
 gettext.bindtextdomain("dotnew", "/usr/share/locale")
 gettext.textdomain("dotnew")
