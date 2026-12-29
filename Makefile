@@ -32,6 +32,7 @@ po:
 	for i in `ls po/*.po`; do \
 		msgmerge -U $$i po/dotnew.pot; \
 	done
+	rm -f po/*~
 
 clean:
 	rm -f dotnew.desktop
