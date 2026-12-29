@@ -103,10 +103,15 @@ class DotnewGTK:
         for i in self.liststore_files:
             try:
                 if i[0]:
-                    # if the backup fails, the old file must not be replaced
-                    if os.path.exists(i[2]):
+                    if os.path.lexists(i[2]):
+                        # if the backup fails, the old file must not be replaced
                         shutil.copy2(i[2], i[2] + '.orig')
-                    shutil.move(i[2] + '.new', i[2])
+                        # only copy the contents, so that symlinks and the
+                        # permissions of the old file are preserved
+                        shutil.copyfile(i[2] + '.new', i[2])
+                        os.remove(i[2] + '.new')
+                    else:
+                        shutil.move(i[2] + '.new', i[2])
                 elif i[1] and os.path.exists(i[2] + '.new'):
                     os.remove(i[2] + '.new')
             except OSError as e:
