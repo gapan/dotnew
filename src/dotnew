@@ -31,7 +31,7 @@ dotnewdialog()
 {
 [ -x /usr/bin/vimdiff ] && HAS_VIMDIFF=1
 [ -x /usr/bin/nvim ] && HAS_NVIM=1
-file=$1
+file="$1"
 $dialog --title "dotnew" --backtitle "$file" \
 --ok-label "`eval_gettext 'OK'`" --cancel-label "`eval_gettext 'Cancel'`" \
 --menu \
@@ -51,41 +51,48 @@ choice="$(cat "$tmpdir/choice")"
 
 case $choice in
     "`eval_gettext 'Replace'`")
-        cp -f $2 $2.orig && \
-        cp -f $1 $2 && \
-        rm -f $1
+        cp -f "$2" "$2.orig" && \
+        cp -f "$1" "$2" && \
+        rm -f "$1"
         ;;
     "`eval_gettext 'Delete'`")
-        rm -f $1
+        rm -f "$1"
         ;;
     "`eval_gettext 'Diff'`")
-        diff -dU 1 $2 $1 > "$tmpdir/diff"
+        diff -dU 1 "$2" "$1" > "$tmpdir/diff"
         $dialog --title "diff" --textbox "$tmpdir/diff" 25 80
-        dotnewdialog $1 $2
+        dotnewdialog "$1" "$2"
         ;;
     Vimdiff)
-        vimdiff $2 $1
+        vimdiff "$2" "$1"
         ;;
     Nvim)
-        nvim -d $2 $1
+        nvim -d "$2" "$1"
         ;;
 esac
 }
 
 dotnewfiles="$(find /etc -name "*.new")"
 if [ -n "$dotnewfiles" ];then
+    # only split the list on newlines, filenames may include spaces
+    IFS='
+'
+    set -f
     for i in $dotnewfiles; do
-        orig="$(echo $i | sed "s/\.new$//")"
-        if [ -f $orig ]; then
-            dotnewdialog $i $orig
+        # the list is already split here, so go back to the defaults
+        unset IFS
+        set +f
+        orig="${i%.new}"
+        if [ -f "$orig" ]; then
+            dotnewdialog "$i" "$orig"
         else
             $dialog --title "dotnew" \
             --yes-label "`eval_gettext 'Yes'`" \
             --no-label "`eval_gettext 'No'`" \
             --yesno "`eval_gettext 'There is no $orig file present.\nMove $i to $orig ?'`" 12 80
             if [ $? -eq 0 ]; then
-                cp -f $i $orig && \
-                rm -f $i
+                cp -f "$i" "$orig" && \
+                rm -f "$i"
             fi
         fi
     done
