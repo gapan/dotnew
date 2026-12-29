@@ -305,7 +305,7 @@ class DotnewGTK:
             self.flowboxchild_vim.show()
         if exec_exists('/usr/bin/nvim'):
             self.merge_options = self.merge_options + 1
-            self.merge_tool = '/usr/bin/nvim'
+            self.merge_tool = '/usr/bin/nvim -d'
             self.merge_tool_use_terminal = True
             self.flowboxchild_neovim.show()
         if exec_exists('/usr/bin/meld'):
