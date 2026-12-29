@@ -81,7 +81,7 @@ case $choice in
 esac
 }
 
-dotnewfiles="$(find /etc -name "*.new")"
+dotnewfiles="$(find /etc -name "*.new" ! -type d)"
 if [ -n "$dotnewfiles" ];then
     # only split the list on newlines, filenames may include spaces
     IFS='
