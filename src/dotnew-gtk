@@ -115,7 +115,7 @@ class DotnewGTK:
                         os.remove(i[2] + '.new')
                     else:
                         shutil.move(i[2] + '.new', i[2])
-                elif i[1] and os.path.exists(i[2] + '.new'):
+                elif i[1] and os.path.lexists(i[2] + '.new'):
                     os.remove(i[2] + '.new')
             except OSError as e:
                 errors.append('{0}: {1}'.format(i[2], e.strerror or e))
