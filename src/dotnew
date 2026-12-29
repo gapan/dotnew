@@ -27,6 +27,15 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 dialog="dialog"
 
+# The output of cp would be hidden by the next dialog, so show it in one
+showerror()
+{
+orig="$1"
+error="$2"
+$dialog --title "dotnew" --ok-label "`eval_gettext 'OK'`" \
+--msgbox "`eval_gettext 'Could not update $orig:\n\n$error'`" 12 80
+}
+
 dotnewdialog()
 {
 [ -x /usr/bin/vimdiff ] && HAS_VIMDIFF=1
@@ -51,9 +60,9 @@ choice="$(cat "$tmpdir/choice")"
 
 case $choice in
     "`eval_gettext 'Replace'`")
-        cp -f "$2" "$2.orig" && \
-        cp -f "$1" "$2" && \
-        rm -f "$1"
+        error="$( { cp -f "$2" "$2.orig" && \
+            cp -f "$1" "$2" && \
+            rm -f "$1"; } 2>&1 )" || showerror "$2" "$error"
         ;;
     "`eval_gettext 'Delete'`")
         rm -f "$1"
@@ -91,8 +100,8 @@ if [ -n "$dotnewfiles" ];then
             --no-label "`eval_gettext 'No'`" \
             --yesno "`eval_gettext 'There is no $orig file present.\nMove $i to $orig ?'`" 12 80
             if [ $? -eq 0 ]; then
-                cp -f "$i" "$orig" && \
-                rm -f "$i"
+                error="$( { cp -f "$i" "$orig" && \
+                    rm -f "$i"; } 2>&1 )" || showerror "$orig" "$error"
             fi
         fi
     done
