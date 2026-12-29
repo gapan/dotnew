@@ -86,7 +86,7 @@ class DotnewGTK:
         self.liststore_files.clear()
         for i in configfiles():
             self.liststore_files.append(
-                [False, False, re.sub('\.new$', '', i)])
+                [False, False, re.sub(r'\.new$', '', i)])
 
     def on_button_about_clicked(self, widget, data=None):
         self.aboutdialog.show()
