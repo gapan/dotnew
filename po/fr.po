@@ -1,197 +1,222 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 # gapan <vlahavas@gmail.com>, 2022
 msgid ""
 msgstr ""
 "Project-Id-Version: dotnew\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-25 18:48+0300\n"
+"POT-Creation-Date: 2026-12-29 20:12+0200\n"
 "PO-Revision-Date: 2010-11-30 06:54+0000\n"
 "Last-Translator: gapan <vlahavas@gmail.com>, 2022\n"
 "Language-Team: French (http://app.transifex.com/gapan/dotnew/language/fr/)\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: fr\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
 
 #: src/dotnew:21
 #, sh-format
 msgid "You need to be root to run this"
-msgstr "Vous devez posséder le droits d'administrateur (root) afin d'exécuter ce programme"
+msgstr ""
+"Vous devez posséder les droits d'administrateur (root) afin d'exécuter ce "
+"programme"
 
-#: src/dotnew:35 src/dotnew:95 src/dotnew:98 src/dotnew-gtk.ui:1059
-#: src/dotnew-gtk.ui:1301
+#: src/dotnew:35 src/dotnew:45 src/dotnew:109 src/dotnew:112
+#: src/dotnew-gtk.ui:1058 src/dotnew-gtk.ui:1300
 #, sh-format
 msgid "OK"
 msgstr "Valider"
 
-#: src/dotnew:35 src/dotnew-gtk.ui:64
+#: src/dotnew:36
+#, sh-format
+msgid "Could not update $orig:\\n\\n$error"
+msgstr "Impossible de mettre à jour $orig :\\n\\n$error"
+
+#: src/dotnew:45 src/dotnew-gtk.ui:64
 #, sh-format
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/dotnew:37
+#: src/dotnew:47
 #, sh-format
 msgid "New settings file found: $file\\n\\nWhat do you want to do with it?"
-msgstr "Un nouveau fichier de configuration est disponible : $file\\n\\nQue voulez-vous faire ?"
+msgstr ""
+"Un nouveau fichier de configuration est disponible : $file\\n\\nQue voulez-"
+"vous faire ?"
 
-#: src/dotnew:38 src/dotnew:54 src/dotnew-gtk:344
+#: src/dotnew:48 src/dotnew:62 src/dotnew-gtk:354
 #, sh-format
 msgid "Replace"
 msgstr "Remplacer"
 
-#: src/dotnew:38
+#: src/dotnew:48
 #, sh-format
 msgid "Replace the old settings file with the new one"
 msgstr "Remplacer l'ancien fichier de configuration par le nouveau"
 
-#: src/dotnew:39 src/dotnew:59 src/dotnew-gtk:347
+#: src/dotnew:49 src/dotnew:67 src/dotnew-gtk:357
 #, sh-format
 msgid "Delete"
 msgstr "Supprimer"
 
-#: src/dotnew:39
+#: src/dotnew:49
 #, sh-format
 msgid "Delete the new settings file"
 msgstr "Supprimer le nouveau fichier de configuration"
 
-#: src/dotnew:40 src/dotnew:62
+#: src/dotnew:50 src/dotnew:70
 #, sh-format
 msgid "Diff"
 msgstr "Différences"
 
-#: src/dotnew:40
+#: src/dotnew:50
 #, sh-format
 msgid "View the differences between the old and new settings files"
-msgstr "Afficher les différences entre l'ancien et le nouveau fichier de configuration"
+msgstr ""
+"Afficher les différences entre l'ancien et le nouveau fichier de "
+"configuration"
 
-#: src/dotnew:41
+#: src/dotnew:51
 #, sh-format
 msgid "Use vimdiff to edit the old and new settings files"
-msgstr "Utiliser vimdiff afin de modifier l'ancien et le nouveau fichier de configuration"
+msgstr ""
+"Utiliser vimdiff afin de modifier l'ancien et le nouveau fichier de "
+"configuration"
 
-#: src/dotnew:42
+#: src/dotnew:52
 #, sh-format
 msgid "Use neovim to edit the old and new settings files"
-msgstr "Utiliser neovim afin de modifier l'ancien et le nouveau fichier de configuration"
+msgstr ""
+"Utiliser neovim afin de modifier l'ancien et le nouveau fichier de "
+"configuration"
 
-#: src/dotnew:43
+#: src/dotnew:53
 #, sh-format
 msgid "Nothing"
 msgstr "Rien"
 
-#: src/dotnew:43
+#: src/dotnew:53
 #, sh-format
 msgid "Do nothing for now, decide about it later"
 msgstr "Ne rien faire pour l'instant, décider plus tard"
 
-#: src/dotnew:85
+#: src/dotnew:99
 #, sh-format
 msgid "Yes"
 msgstr "Oui"
 
-#: src/dotnew:86
+#: src/dotnew:100
 #, sh-format
 msgid "No"
 msgstr "Non"
 
-#: src/dotnew:87
+#: src/dotnew:101
 #, sh-format
 msgid "There is no $orig file present.\\nMove $i to $orig ?"
 msgstr "Aucun fichier $orig n'a été trouvé.\\nTransformer $i en $orig ?"
 
-#: src/dotnew:94
+#: src/dotnew:108
 #, sh-format
 msgid "Ready"
 msgstr "Action terminée"
 
-#: src/dotnew:96
+#: src/dotnew:110
 #, sh-format
 msgid "Done processing all .new files"
 msgstr "Tous les fichiers .new ont été parcourus"
 
-#: src/dotnew:98 src/dotnew-gtk.ui:1035
+#: src/dotnew:112 src/dotnew-gtk.ui:1034
 #, sh-format
 msgid "No .new files"
 msgstr "Aucun fichier .new"
 
-#: src/dotnew:99 src/dotnew-gtk.ui:1083
+#: src/dotnew:113 src/dotnew-gtk.ui:1082
 #, sh-format
 msgid "There are no .new configuration files in your system"
-msgstr "Il n'y a aucun nouveau fichier de configuration .new dans votre système"
+msgstr "Il n'y a aucun fichier de configuration .new dans votre système"
 
 #: dotnew.desktop.in.h:1 dotnew-kde.desktop.in.h:1
 msgid "Manage .new system settings files"
-msgstr "Gérer les fichiers configuration système '.new'"
+msgstr "Gérer les fichiers de configuration système '.new'"
 
 #: src/dotnew-gtk.ui:43
 msgid "About"
-msgstr ""
+msgstr "À propos"
 
 #: src/dotnew-gtk.ui:78
 msgid "Apply changes"
-msgstr ""
+msgstr "Appliquer les modifications"
 
-#: src/dotnew-gtk.ui:190
+#: src/dotnew-gtk.ui:189
 msgid "Compare"
-msgstr ""
+msgstr "Comparer"
 
-#: src/dotnew-gtk.ui:204
+#: src/dotnew-gtk.ui:203
 msgid "Merge"
-msgstr ""
+msgstr "Fusionner"
 
-#: src/dotnew-gtk.ui:229
+#: src/dotnew-gtk.ui:228
 msgid "Replace all"
 msgstr "Les remplacer tous"
 
-#: src/dotnew-gtk.ui:233
+#: src/dotnew-gtk.ui:232
 msgid "Mark all configuration files for replacement"
 msgstr "Marquer tous les fichiers de configuration comme \"à remplacer\""
 
-#: src/dotnew-gtk.ui:244
+#: src/dotnew-gtk.ui:243
 msgid "Delete all"
 msgstr "Les supprimer tous"
 
-#: src/dotnew-gtk.ui:248
+#: src/dotnew-gtk.ui:247
 msgid "Mark all new configuration files for deletion"
-msgstr "Marquer tous les nouveaux fichiers de configuration comme \"à supprimer\""
+msgstr ""
+"Marquer tous les nouveaux fichiers de configuration comme \"à supprimer\""
 
-#: src/dotnew-gtk.ui:259
+#: src/dotnew-gtk.ui:258
 msgid "Unmark all"
 msgstr "Tout retirer"
 
-#: src/dotnew-gtk.ui:263
+#: src/dotnew-gtk.ui:262
 msgid "Unmark all checkboxes"
 msgstr "Retirer toutes les marques"
 
-#: src/dotnew-gtk.ui:285
+#: src/dotnew-gtk.ui:284
 msgid "Refresh list"
-msgstr ""
+msgstr "Rafraîchir la liste"
 
-#: src/dotnew-gtk.ui:289
+#: src/dotnew-gtk.ui:288
 msgid "Refresh configuration file list"
 msgstr "Rafraîchir la liste des fichiers de configuration"
 
-#: src/dotnew-gtk.ui:328
+#: src/dotnew-gtk.ui:327
 msgid "A utility to manage .new system configuration files"
 msgstr "Gérer les fichiers de configuration système '.new'"
 
-#: src/dotnew-gtk.ui:1006
+#: src/dotnew-gtk.ui:1005
 msgid "translator-credits"
 msgstr "Cyrille Pontvieux <jrd~at~enialis~dot~net>"
 
-#: src/dotnew-gtk.ui:1116
+#: src/dotnew-gtk.ui:1115
 msgid "using"
-msgstr ""
+msgstr "avec"
+
+#: src/dotnew-gtk:124
+msgid "Some files could not be processed"
+msgstr "Certains fichiers n'ont pas pu être traités"
 
 #: src/dotnew-gtk:173
 msgid "vs"
 msgstr "contre"
 
-#: src/dotnew-gtk:349
+#: src/dotnew-gtk:215
+msgid "No terminal emulator found"
+msgstr "Aucun émulateur de terminal n'a été trouvé"
+
+#: src/dotnew-gtk:359
 msgid "Configuration file"
 msgstr "Fichier de configuration"

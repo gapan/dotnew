@@ -1,196 +1,212 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 msgid ""
 msgstr ""
 "Project-Id-Version: dotnew\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-25 18:48+0300\n"
+"POT-Creation-Date: 2026-12-29 20:12+0200\n"
 "PO-Revision-Date: 2010-11-30 06:54+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Bulgarian (http://app.transifex.com/gapan/dotnew/language/bg/)\n"
+"Language-Team: Bulgarian (http://app.transifex.com/gapan/dotnew/language/"
+"bg/)\n"
+"Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: bg\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/dotnew:21
 #, sh-format
 msgid "You need to be root to run this"
-msgstr ""
+msgstr "Трябва да сте root, за да изпълните това"
 
-#: src/dotnew:35 src/dotnew:95 src/dotnew:98 src/dotnew-gtk.ui:1059
-#: src/dotnew-gtk.ui:1301
+#: src/dotnew:35 src/dotnew:45 src/dotnew:109 src/dotnew:112
+#: src/dotnew-gtk.ui:1058 src/dotnew-gtk.ui:1300
 #, sh-format
 msgid "OK"
-msgstr ""
+msgstr "Добре"
 
-#: src/dotnew:35 src/dotnew-gtk.ui:64
+#: src/dotnew:36
+#, sh-format
+msgid "Could not update $orig:\\n\\n$error"
+msgstr "Неуспешно обновяване на $orig:\\n\\n$error"
+
+#: src/dotnew:45 src/dotnew-gtk.ui:64
 #, sh-format
 msgid "Cancel"
-msgstr ""
+msgstr "Отказ"
 
-#: src/dotnew:37
+#: src/dotnew:47
 #, sh-format
 msgid "New settings file found: $file\\n\\nWhat do you want to do with it?"
 msgstr ""
+"Намерен е нов файл с настройки: $file\\n\\nКакво искате да направите с него?"
 
-#: src/dotnew:38 src/dotnew:54 src/dotnew-gtk:344
+#: src/dotnew:48 src/dotnew:62 src/dotnew-gtk:354
 #, sh-format
 msgid "Replace"
-msgstr ""
+msgstr "Замяна"
 
-#: src/dotnew:38
+#: src/dotnew:48
 #, sh-format
 msgid "Replace the old settings file with the new one"
-msgstr ""
+msgstr "Замяна на стария файл с настройки с новия"
 
-#: src/dotnew:39 src/dotnew:59 src/dotnew-gtk:347
+#: src/dotnew:49 src/dotnew:67 src/dotnew-gtk:357
 #, sh-format
 msgid "Delete"
-msgstr ""
+msgstr "Изтриване"
 
-#: src/dotnew:39
+#: src/dotnew:49
 #, sh-format
 msgid "Delete the new settings file"
-msgstr ""
+msgstr "Изтриване на новия файл с настройки"
 
-#: src/dotnew:40 src/dotnew:62
+#: src/dotnew:50 src/dotnew:70
 #, sh-format
 msgid "Diff"
-msgstr ""
+msgstr "Разлики"
 
-#: src/dotnew:40
+#: src/dotnew:50
 #, sh-format
 msgid "View the differences between the old and new settings files"
-msgstr ""
+msgstr "Преглед на разликите между стария и новия файл с настройки"
 
-#: src/dotnew:41
+#: src/dotnew:51
 #, sh-format
 msgid "Use vimdiff to edit the old and new settings files"
 msgstr ""
+"Използване на vimdiff за редактиране на стария и новия файл с настройки"
 
-#: src/dotnew:42
+#: src/dotnew:52
 #, sh-format
 msgid "Use neovim to edit the old and new settings files"
-msgstr ""
+msgstr "Използване на neovim за редактиране на стария и новия файл с настройки"
 
-#: src/dotnew:43
+#: src/dotnew:53
 #, sh-format
 msgid "Nothing"
-msgstr ""
+msgstr "Нищо"
 
-#: src/dotnew:43
+#: src/dotnew:53
 #, sh-format
 msgid "Do nothing for now, decide about it later"
-msgstr ""
+msgstr "Без действие засега, решението се отлага за по-късно"
 
-#: src/dotnew:85
+#: src/dotnew:99
 #, sh-format
 msgid "Yes"
-msgstr ""
+msgstr "Да"
 
-#: src/dotnew:86
+#: src/dotnew:100
 #, sh-format
 msgid "No"
-msgstr ""
+msgstr "Не"
 
-#: src/dotnew:87
+#: src/dotnew:101
 #, sh-format
 msgid "There is no $orig file present.\\nMove $i to $orig ?"
-msgstr ""
+msgstr "Файлът $orig не съществува.\\nДа се премести ли $i в $orig ?"
 
-#: src/dotnew:94
+#: src/dotnew:108
 #, sh-format
 msgid "Ready"
-msgstr ""
+msgstr "Готово"
 
-#: src/dotnew:96
+#: src/dotnew:110
 #, sh-format
 msgid "Done processing all .new files"
-msgstr ""
+msgstr "Обработката на всички файлове .new приключи"
 
-#: src/dotnew:98 src/dotnew-gtk.ui:1035
+#: src/dotnew:112 src/dotnew-gtk.ui:1034
 #, sh-format
 msgid "No .new files"
-msgstr ""
+msgstr "Няма файлове .new"
 
-#: src/dotnew:99 src/dotnew-gtk.ui:1083
+#: src/dotnew:113 src/dotnew-gtk.ui:1082
 #, sh-format
 msgid "There are no .new configuration files in your system"
-msgstr ""
+msgstr "Във вашата система няма конфигурационни файлове .new"
 
 #: dotnew.desktop.in.h:1 dotnew-kde.desktop.in.h:1
 msgid "Manage .new system settings files"
-msgstr ""
+msgstr "Управление на файловете .new със системни настройки"
 
 #: src/dotnew-gtk.ui:43
 msgid "About"
-msgstr ""
+msgstr "Относно"
 
 #: src/dotnew-gtk.ui:78
 msgid "Apply changes"
-msgstr ""
+msgstr "Прилагане на промените"
 
-#: src/dotnew-gtk.ui:190
+#: src/dotnew-gtk.ui:189
 msgid "Compare"
-msgstr ""
+msgstr "Сравняване"
 
-#: src/dotnew-gtk.ui:204
+#: src/dotnew-gtk.ui:203
 msgid "Merge"
-msgstr ""
+msgstr "Сливане"
 
-#: src/dotnew-gtk.ui:229
+#: src/dotnew-gtk.ui:228
 msgid "Replace all"
-msgstr ""
+msgstr "Замяна на всички"
 
-#: src/dotnew-gtk.ui:233
+#: src/dotnew-gtk.ui:232
 msgid "Mark all configuration files for replacement"
-msgstr ""
+msgstr "Отбелязване на всички конфигурационни файлове за замяна"
 
-#: src/dotnew-gtk.ui:244
+#: src/dotnew-gtk.ui:243
 msgid "Delete all"
-msgstr ""
+msgstr "Изтриване на всички"
 
-#: src/dotnew-gtk.ui:248
+#: src/dotnew-gtk.ui:247
 msgid "Mark all new configuration files for deletion"
-msgstr ""
+msgstr "Отбелязване на всички нови конфигурационни файлове за изтриване"
 
-#: src/dotnew-gtk.ui:259
+#: src/dotnew-gtk.ui:258
 msgid "Unmark all"
-msgstr ""
+msgstr "Премахване на всички отметки"
 
-#: src/dotnew-gtk.ui:263
+#: src/dotnew-gtk.ui:262
 msgid "Unmark all checkboxes"
-msgstr ""
+msgstr "Премахване на отметките от всички полета"
 
-#: src/dotnew-gtk.ui:285
+#: src/dotnew-gtk.ui:284
 msgid "Refresh list"
-msgstr ""
+msgstr "Обновяване на списъка"
 
-#: src/dotnew-gtk.ui:289
+#: src/dotnew-gtk.ui:288
 msgid "Refresh configuration file list"
-msgstr ""
+msgstr "Обновяване на списъка с конфигурационни файлове"
 
-#: src/dotnew-gtk.ui:328
+#: src/dotnew-gtk.ui:327
 msgid "A utility to manage .new system configuration files"
-msgstr ""
+msgstr "Инструмент за управление на системните конфигурационни файлове .new"
 
-#: src/dotnew-gtk.ui:1006
+#: src/dotnew-gtk.ui:1005
 msgid "translator-credits"
 msgstr ""
 
-#: src/dotnew-gtk.ui:1116
+#: src/dotnew-gtk.ui:1115
 msgid "using"
-msgstr ""
+msgstr "с помощта на"
+
+#: src/dotnew-gtk:124
+msgid "Some files could not be processed"
+msgstr "Някои файлове не можаха да бъдат обработени"
 
 #: src/dotnew-gtk:173
 msgid "vs"
-msgstr ""
+msgstr "срещу"
 
-#: src/dotnew-gtk:349
+#: src/dotnew-gtk:215
+msgid "No terminal emulator found"
+msgstr "Не е намерен терминален емулатор"
+
+#: src/dotnew-gtk:359
 msgid "Configuration file"
-msgstr ""
+msgstr "Конфигурационен файл"
