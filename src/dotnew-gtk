@@ -15,7 +15,6 @@ import shutil
 import locale
 import gettext
 locale.setlocale(locale.LC_ALL, '')
-locale.setlocale(locale.LC_ALL, '')
 locale.bindtextdomain("dotnew", "/usr/share/locale")
 gettext.bindtextdomain("dotnew", "/usr/share/locale")
 gettext.textdomain("dotnew")
