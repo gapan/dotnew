@@ -22,7 +22,8 @@ if [ "$UID" != "0" ]; then
     exit 1
 fi
 
-rm -f /tmp/dotnew.$$ /tmp/dotnewdiff.$$
+tmpdir="$(mktemp -d)" || exit 1
+trap 'rm -rf "$tmpdir"' EXIT
 
 dialog="dialog"
 
@@ -40,15 +41,13 @@ $dialog --title "dotnew" --backtitle "$file" \
 "`eval_gettext 'Diff'`" "`eval_gettext 'View the differences between the old and new settings files'`" \
 ${HAS_VIMDIFF:+"Vimdiff" "`eval_gettext 'Use vimdiff to edit the old and new settings files'`"} \
 ${HAS_NVIM:+"Nvim" "`eval_gettext 'Use neovim to edit the old and new settings files'`"} \
-"`eval_gettext 'Nothing'`" "`eval_gettext 'Do nothing for now, decide about it later'`" 2> /tmp/dotnew.$$
+"`eval_gettext 'Nothing'`" "`eval_gettext 'Do nothing for now, decide about it later'`" 2> "$tmpdir/choice"
 
 if [ ! $? -eq 0 ]; then
-    rm -f /tmp/dotnew.$$
     exit 0
 fi
 
-choice=`cat /tmp/dotnew.$$`
-rm -f /tmp/dotnew.$$
+choice="$(cat "$tmpdir/choice")"
 
 case $choice in
     "`eval_gettext 'Replace'`")
@@ -60,9 +59,8 @@ case $choice in
         rm -f $1
         ;;
     "`eval_gettext 'Diff'`")
-        diff -dU 1 $2 $1 > /tmp/dotnewdiff.$$
-        $dialog --title "diff" --textbox /tmp/dotnewdiff.$$ 25 80
-        rm -f /tmp/dotnewdiff.$$
+        diff -dU 1 $2 $1 > "$tmpdir/diff"
+        $dialog --title "diff" --textbox "$tmpdir/diff" 25 80
         dotnewdialog $1 $2
         ;;
     Vimdiff)
