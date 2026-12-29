@@ -156,6 +156,12 @@ class DotnewGTK:
         if row[1]:
             row[0] = False
 
+    def on_selection_changed(self, selection):
+        # comparing and merging only make sense when a file is selected
+        selected = selection.count_selected_rows() > 0
+        self.button_compare.set_sensitive(selected)
+        self.button_merge.set_sensitive(selected)
+
     def on_button_compare_clicked(self, widget, data=None):
         try:
             selectedfile = self.treeview_files.get_selection()
@@ -340,6 +346,9 @@ class DotnewGTK:
             self.button_merge.hide()
 
         self.treeview_files = builder.get_object('treeview_files')
+        selection = self.treeview_files.get_selection()
+        selection.connect('changed', self.on_selection_changed)
+        self.on_selection_changed(selection)
         self.treeviewcolumn_replace = builder.get_object(
             'treeviewcolumn_replace')
         self.treeviewcolumn_replace.set_title(_('Replace'))
