@@ -1,0 +1,197 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# 
+# Translators:
+# Arif Budiman <arifpedia@gmail.com>, 2026
+msgid ""
+msgstr ""
+"Project-Id-Version: dotnew\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-04-25 18:48+0300\n"
+"PO-Revision-Date: 2010-11-30 06:54+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@gmail.com>, 2026\n"
+"Language-Team: Indonesian (http://app.transifex.com/gapan/dotnew/language/id/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/dotnew:21
+#, sh-format
+msgid "You need to be root to run this"
+msgstr "Anda perlu menjadi root untuk menjalankan ini"
+
+#: src/dotnew:35 src/dotnew:95 src/dotnew:98 src/dotnew-gtk.ui:1059
+#: src/dotnew-gtk.ui:1301
+#, sh-format
+msgid "OK"
+msgstr "OK"
+
+#: src/dotnew:35 src/dotnew-gtk.ui:64
+#, sh-format
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/dotnew:37
+#, sh-format
+msgid "New settings file found: $file\\n\\nWhat do you want to do with it?"
+msgstr "Berkas pengaturan baru ditemukan: $file\\\n\\\nApa yang ingin Anda lakukan dengannya?"
+
+#: src/dotnew:38 src/dotnew:54 src/dotnew-gtk:344
+#, sh-format
+msgid "Replace"
+msgstr "Ganti"
+
+#: src/dotnew:38
+#, sh-format
+msgid "Replace the old settings file with the new one"
+msgstr "Ganti berkas pengaturan lama dengan yang baru"
+
+#: src/dotnew:39 src/dotnew:59 src/dotnew-gtk:347
+#, sh-format
+msgid "Delete"
+msgstr "Hapus"
+
+#: src/dotnew:39
+#, sh-format
+msgid "Delete the new settings file"
+msgstr "Hapus berkas pengaturan baru"
+
+#: src/dotnew:40 src/dotnew:62
+#, sh-format
+msgid "Diff"
+msgstr "Diff"
+
+#: src/dotnew:40
+#, sh-format
+msgid "View the differences between the old and new settings files"
+msgstr "Lihat perbedaan antara berkas pengaturan lama dan yang baru"
+
+#: src/dotnew:41
+#, sh-format
+msgid "Use vimdiff to edit the old and new settings files"
+msgstr "Gunakan vimdiff untuk menyunting berkas pengaturan lama dan yang baru"
+
+#: src/dotnew:42
+#, sh-format
+msgid "Use neovim to edit the old and new settings files"
+msgstr "Gunakan neovim untuk menyunting berkas pengaturan lama dan yang baru"
+
+#: src/dotnew:43
+#, sh-format
+msgid "Nothing"
+msgstr "Tidak ada"
+
+#: src/dotnew:43
+#, sh-format
+msgid "Do nothing for now, decide about it later"
+msgstr "Jangan lakukan apa pun untuk saat ini, putuskan nanti"
+
+#: src/dotnew:85
+#, sh-format
+msgid "Yes"
+msgstr "Ya"
+
+#: src/dotnew:86
+#, sh-format
+msgid "No"
+msgstr "Tidak"
+
+#: src/dotnew:87
+#, sh-format
+msgid "There is no $orig file present.\\nMove $i to $orig ?"
+msgstr "Tidak ada berkas $orig.\\\nPindahkan $i ke $orig?"
+
+#: src/dotnew:94
+#, sh-format
+msgid "Ready"
+msgstr "Siap"
+
+#: src/dotnew:96
+#, sh-format
+msgid "Done processing all .new files"
+msgstr "Selesai memproses semua berkas .new"
+
+#: src/dotnew:98 src/dotnew-gtk.ui:1035
+#, sh-format
+msgid "No .new files"
+msgstr "Tidak ada berkas .new"
+
+#: src/dotnew:99 src/dotnew-gtk.ui:1083
+#, sh-format
+msgid "There are no .new configuration files in your system"
+msgstr "Tidak ada berkas konfigurasi .new di sistem Anda"
+
+#: dotnew.desktop.in.h:1 dotnew-kde.desktop.in.h:1
+msgid "Manage .new system settings files"
+msgstr "Kelola berkas pengaturan sistem .new"
+
+#: src/dotnew-gtk.ui:43
+msgid "About"
+msgstr "Tentang"
+
+#: src/dotnew-gtk.ui:78
+msgid "Apply changes"
+msgstr "Terapkan perubahan"
+
+#: src/dotnew-gtk.ui:190
+msgid "Compare"
+msgstr "Bandingkan"
+
+#: src/dotnew-gtk.ui:204
+msgid "Merge"
+msgstr "Gabungkan"
+
+#: src/dotnew-gtk.ui:229
+msgid "Replace all"
+msgstr "Ganti semua"
+
+#: src/dotnew-gtk.ui:233
+msgid "Mark all configuration files for replacement"
+msgstr "Tandai semua berkas konfigurasi untuk penggantian"
+
+#: src/dotnew-gtk.ui:244
+msgid "Delete all"
+msgstr "Hapus semua"
+
+#: src/dotnew-gtk.ui:248
+msgid "Mark all new configuration files for deletion"
+msgstr "Tandai semua berkas konfigurasi baru untuk penghapusan"
+
+#: src/dotnew-gtk.ui:259
+msgid "Unmark all"
+msgstr "Batalkan tanda semua"
+
+#: src/dotnew-gtk.ui:263
+msgid "Unmark all checkboxes"
+msgstr "Batalkan semua kotak centang"
+
+#: src/dotnew-gtk.ui:285
+msgid "Refresh list"
+msgstr "Segarkan daftar"
+
+#: src/dotnew-gtk.ui:289
+msgid "Refresh configuration file list"
+msgstr "Segarkan daftar berkas konfigurasi"
+
+#: src/dotnew-gtk.ui:328
+msgid "A utility to manage .new system configuration files"
+msgstr "Utilitas untuk mengelola berkas konfigurasi sistem .new"
+
+#: src/dotnew-gtk.ui:1006
+msgid "translator-credits"
+msgstr "Arif Budiman <arifpedia@gmail.com>, 2026."
+
+#: src/dotnew-gtk.ui:1116
+msgid "using"
+msgstr "menggunakan"
+
+#: src/dotnew-gtk:173
+msgid "vs"
+msgstr "vs"
+
+#: src/dotnew-gtk:349
+msgid "Configuration file"
+msgstr "Berkas konfigurasi"
