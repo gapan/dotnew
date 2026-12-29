@@ -52,8 +52,8 @@ rm -f /tmp/dotnew.$$
 
 case $choice in
     "`eval_gettext 'Replace'`")
-        cp -f $2 $2.orig
-        cp -f $1 $2
+        cp -f $2 $2.orig && \
+        cp -f $1 $2 && \
         rm -f $1
         ;;
     "`eval_gettext 'Delete'`")
@@ -86,7 +86,7 @@ if [ -n "$dotnewfiles" ];then
             --no-label "`eval_gettext 'No'`" \
             --yesno "`eval_gettext 'There is no $orig file present.\nMove $i to $orig ?'`" 12 80
             if [ $? -eq 0 ]; then
-                cp -f $i $orig
+                cp -f $i $orig && \
                 rm -f $i
             fi
         fi
