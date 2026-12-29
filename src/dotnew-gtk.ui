@@ -323,9 +323,9 @@
     <property name="skip-pager-hint">True</property>
     <property name="transient-for">dotnew</property>
     <property name="program-name">dotnew</property>
-    <property name="copyright">Copyright © 2010-2022 George Vlahavas</property>
+    <property name="copyright">Copyright © 2010-2026 George Vlahavas</property>
     <property name="comments" translatable="yes">A utility to manage .new system configuration files</property>
-    <property name="website">http://dotnew.sourceforge.net</property>
+    <property name="website">https://dotnew.sourceforge.net</property>
     <property name="license">                    GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
