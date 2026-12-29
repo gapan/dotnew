@@ -211,7 +211,8 @@ class DotnewGTK:
                 command = terminal + command
             elif self.has_dbus:
                 command = ['/usr/bin/dbus-launch'] + command
-            subprocess.call(command)
+            # don't wait for it to finish, that would freeze the main window
+            subprocess.Popen(command)
         except TypeError:
             pass
 
