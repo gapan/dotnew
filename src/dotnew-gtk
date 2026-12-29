@@ -131,44 +131,17 @@ class DotnewGTK:
     def gtk_main_quit(self, widget, data=None):
         Gtk.main_quit()
 
-    global replace_clicked
-    replace_clicked = False
-    global delete_clicked
-    delete_clicked = False
+    def on_checkbox_replace_toggled(self, widget, path):
+        row = self.liststore_files[path]
+        row[0] = not row[0]
+        if row[0]:
+            row[1] = False
 
-    def on_checkbox_replace_toggled(self, widget, data=None):
-        global replace_clicked
-        replace_clicked = True
-
-    def on_checkbox_delete_toggled(self, widget, data=None):
-        global delete_clicked
-        delete_clicked = True
-
-    def on_treeview_files_cursor_changed(self, widget, data=None):
-        global replace_clicked
-        global delete_clicked
-        selectedfile = self.treeview_files.get_selection()
-        self.liststore_files, iter = selectedfile.get_selected()
-        if iter is not None:
-            selectedfilename = self.liststore_files.get_value(iter, 2)
-            if replace_clicked == True:
-                for i in self.liststore_files:
-                    if i[2] == selectedfilename:
-                        if i[0] == 0:
-                            i[0] = 1
-                            i[1] = 0
-                        else:
-                            i[0] = 0
-                replace_clicked = False
-            if delete_clicked == True:
-                for i in self.liststore_files:
-                    if i[2] == selectedfilename:
-                        if i[1] == 0:
-                            i[1] = 1
-                            i[0] = 0
-                        else:
-                            i[1] = 0
-                delete_clicked = False
+    def on_checkbox_delete_toggled(self, widget, path):
+        row = self.liststore_files[path]
+        row[1] = not row[1]
+        if row[1]:
+            row[0] = False
 
     def on_button_compare_clicked(self, widget, data=None):
         try:
