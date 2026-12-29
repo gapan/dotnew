@@ -65,7 +65,7 @@ case $choice in
             rm -f "$1"; } 2>&1 )" || showerror "$2" "$error"
         ;;
     "`eval_gettext 'Delete'`")
-        rm -f "$1"
+        error="$(rm -f "$1" 2>&1)" || showerror "$1" "$error"
         ;;
     "`eval_gettext 'Diff'`")
         diff -dU 1 "$2" "$1" > "$tmpdir/diff"
